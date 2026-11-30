@@ -94,7 +94,7 @@ int main(int argc, char* argv[]) {
     //Determine the number of items
     int n = (int)weight.size() - 1;
 
-    if (n == 0 || weight.size() != value.size()) {
+    if (weight.size() != value.size()) {
         cerr << "Invalid item data." << endl;
         return 1;
     }
@@ -109,7 +109,7 @@ int main(int argc, char* argv[]) {
 
 
     for (int i = 1; i <= n; i++) {
-        for (int j = 1; j<= W; j++){
+        for (int j = 0; j <= W; j++){
             if (weight[i] >j) {
                 F[i][j]= F [i-1][j];
             } else {
