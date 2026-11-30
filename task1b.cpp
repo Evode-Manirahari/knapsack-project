@@ -15,9 +15,10 @@ long long operations = 0;
 int MF(int i, int j) {
 
     // Base case
-    if (i == 0 || j == 0) {
+    if (i == 0) {
         return 0;
     }
+    
 
     if (F[i][j] < 0) {
         operations++;
@@ -40,7 +41,7 @@ int main(int argc, char* argv[]) {
 
     // Get the test case number
     if (argc != 2) {
-        cerr << "Usage: ./task1a <case_number>" << endl;
+        cerr << "Usage: ./task1b <case_number>" << endl;
         return 1;
     }
 
@@ -123,7 +124,7 @@ int main(int argc, char* argv[]) {
     //Determine the number of items
     int n = (int)weight.size() - 1;
 
-    if (n == 0 || weight.size() != value.size()) {
+    if (weight.size() != value.size()) {
         cerr << "Invalid item data." << endl;
         return 1;
     }
@@ -137,9 +138,9 @@ int main(int argc, char* argv[]) {
 
         //Create memo table: -1 = not computed yet
         F.assign(n + 1, vector<int>(W + 1, -1));
-        for (int j = 0; j <= W; j++) F[0][j] = 0;   // row 0: no items
-        for (int i = 0; i <= n; i++) F[i][0] = 0;   // column 0: no space
-    
+        for (int j = 0; j <= W; j++) 
+            F[0][j] = 0;   // row 0: no items
+       
         int optimalValue = MF(n, W);                        // the memory function does the work
         
         cout << "Optimal value: " << optimalValue << endl;
