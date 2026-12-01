@@ -21,12 +21,33 @@ long long k;
 long long operations = 0;
 long long entries = 0;
 long long collisions = 0;
+int hashChoice = 1;
+
+int bn = 0;
+int bw = 0;
+
+
+
+
 
 long long hashFunction(int i, int j, int W) {
-    return ((long long)(i - 1) * W + j) % k;
+
+    // First hash function
+    if (hashChoice == 1) {
+        return ((long long)(i - 1) * W + j) % k;
+    }
+
+    // Second hash function: fixed-width binary encoding
+    long long rij = (1LL << (bn + bw))
+                  + ((long long)i << bw)
+                  + j;
+
+    return rij % k;
 }
 
-// Your search() function goes here
+
+
+// search() function
 Node* search(int i, int j, int W) {
     long long index = hashFunction(i, j, W);
     Node* current = table[index];
@@ -40,7 +61,7 @@ Node* search(int i, int j, int W) {
     return nullptr;
 }
 
-// Your insert() function goes here
+//  insert() function 
 
 void insert(int i, int j, int val, int W) {
     long long index = hashFunction(i, j, W);
@@ -116,8 +137,8 @@ int main(int argc, char* argv[]) {
     // Initialize hash table
     // Solve Knapsack
     // Get the test case number
-    if (argc != 2 && argc != 3) { 
-        cerr << "Usage: ./task1c <case_number> [k]" << endl;
+    if (argc < 2 || argc > 4) {
+        cerr << "Usage: ./task1c <case_number> [k] [hash_choice]" << endl;
         return 1;
     }
 
@@ -216,7 +237,7 @@ int main(int argc, char* argv[]) {
     k = nextPrime(max(11LL, (fullSize + 9) / 10));
 
     // Allow manual k for experiments
-    if (argc == 3) {
+    if (argc >= 3) {
         try {
             string bucketText = argv[2];
             size_t used = 0;
@@ -233,6 +254,25 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    // Choose which hash function to use
+    if (argc == 4) {
+        string choice = argv[3];
+
+        if (choice != "1" && choice != "2") {
+            cerr << "Hash choice must be 1 or 2." << endl;
+            return 1;
+        }
+
+        hashChoice = stoi(choice);
+    }
+    // Calculate the required number of bits
+    while ((1LL << bn) < (long long)n + 1) {
+        bn++;
+    }
+
+    while ((1LL << bw) < (long long)W + 1) {
+        bw++;
+    }
     // Create k empty buckets
     table.assign(static_cast<size_t>(k), nullptr);
 
@@ -267,6 +307,7 @@ int main(int argc, char* argv[]) {
     cout << "Hash buckets (k): " << k << endl;
     cout << "Hash entries: " << entries << endl;
     cout << "Collisions: " << collisions << endl;
+    cout << "Hash function: " << hashChoice << endl;
     cout << "Space taken (buckets + nodes): " << k + entries << endl;
     cout << "Basic operations: " << operations << endl;
 
